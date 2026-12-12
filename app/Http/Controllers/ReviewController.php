@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Book;
+use App\Models\Review;
 use Illuminate\Http\Request;
 
 class ReviewController extends Controller
@@ -23,5 +24,12 @@ class ReviewController extends Controller
         return redirect()
             ->route('books.show', $book)
             ->with('success', 'レビューを投稿しました。');
+    }
+
+    public function toggleLike(Request $request, Review $review)
+    {
+        $review->likes()->toggle($request->user()->id);
+
+        return redirect()->route('books.show', $review->book_id);
     }
 }
