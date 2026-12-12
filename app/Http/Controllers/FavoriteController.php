@@ -13,4 +13,14 @@ class FavoriteController extends Controller
 
         return back();
     }
+
+    public function index(Request $request)
+    {
+        $books = $request->user()
+            ->favoriteBooks()
+            ->orderByDesc('books.id')
+            ->paginate(10);
+
+        return view('favorites.index', compact('books'));
+    }
 }

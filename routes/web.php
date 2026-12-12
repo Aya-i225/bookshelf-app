@@ -23,7 +23,8 @@ Route::get('/ranking', fn () => abort(501))->name('ranking.index');
 
 Route::middleware('auth')->group(function () {
     Route::get('/books/create', fn () => abort(501))->name('books.create');
-    Route::get('/favorites', fn () => abort(501))->name('favorites.index');
+    Route::get('/favorites', [FavoriteController::class, 'index'])
+    ->name('favorites.index');
     Route::get('/genres', fn () => abort(501))->name('genres.index');
     Route::post('/books/{book}/favorites', [FavoriteController::class, 'toggle'])
     ->name('favorites.toggle');
