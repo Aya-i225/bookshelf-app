@@ -29,7 +29,7 @@ Route::middleware('auth')->group(function () {
     ->name('favorites.toggle');
     Route::post('/books/{book}/reviews', [ReviewController::class, 'store'])
     ->name('reviews.store');
-    Route::post('/reviews/{review}/like', fn () => abort(501))
+    Route::post('/reviews/{review}/like', [ReviewController::class, 'toggleLike'])
     ->name('reviews.like');
 });
 
