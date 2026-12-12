@@ -1,0 +1,31 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\BookController;
+use App\Http\Controllers\FavoriteController;
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider and all of them will
+| be assigned to the "web" middleware group. Make something great!
+|
+*/
+
+Route::get('/', [BookController::class, 'index'])->name('books.index');
+
+//仮ルート
+Route::get('/ranking', fn () => abort(501))->name('ranking.index');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/books/create', fn () => abort(501))->name('books.create');
+    Route::get('/favorites', fn () => abort(501))->name('favorites.index');
+    Route::get('/genres', fn () => abort(501))->name('genres.index');
+    Route::post('/books/{book}/favorites', [FavoriteController::class, 'toggle'])
+    ->name('favorites.toggle');
+});
+
+Route::get('/books/{book}', [BookController::class, 'show'])->name('books.show');
