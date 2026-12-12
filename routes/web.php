@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\ReviewController;
+use App\Http\Controllers\RankingController;
 
 /*
 |--------------------------------------------------------------------------
@@ -19,7 +20,8 @@ use App\Http\Controllers\ReviewController;
 Route::get('/', [BookController::class, 'index'])->name('books.index');
 
 //仮ルート
-Route::get('/ranking', fn () => abort(501))->name('ranking.index');
+Route::get('/ranking', [RankingController::class, 'index'])
+    ->name('ranking.index');
 
 Route::middleware('auth')->group(function () {
     Route::get('/books/create', fn () => abort(501))->name('books.create');
