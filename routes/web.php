@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\FavoriteController;
+use App\Http\Controllers\ReviewController;
 
 /*
 |--------------------------------------------------------------------------
@@ -26,6 +27,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/genres', fn () => abort(501))->name('genres.index');
     Route::post('/books/{book}/favorites', [FavoriteController::class, 'toggle'])
     ->name('favorites.toggle');
+    Route::post('/books/{book}/reviews', [ReviewController::class, 'store'])
+    ->name('reviews.store');
+    Route::post('/reviews/{review}/like', fn () => abort(501))
+    ->name('reviews.like');
 });
 
 Route::get('/books/{book}', [BookController::class, 'show'])->name('books.show');
