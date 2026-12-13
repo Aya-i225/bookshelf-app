@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Book;
 use App\Models\Genre;
 use App\Http\Requests\StoreBookRequest;
+use App\Http\Requests\UpdateBookRequest;
 use Illuminate\Support\Facades\DB;
 
 class BookController extends Controller
@@ -50,5 +51,32 @@ class BookController extends Controller
 
         return redirect()->route('books.index')
             ->with('success', '書籍を登録しました。');
+    }
+
+    public function edit(Book $book)
+    {
+        $this->authorize('update', $book);
+
+        $genres = Genre::orderBy('id')->get();
+
+        $book->load('genres');
+
+        return view('books.edit', compact('book', 'genres'));
+    }
+
+    public function update(UpdateBookRequest $request, Book $book)
+    {
+        $validated = $request->validated();
+
+        $genreIds = $validated['genres'];
+        unset($validated['genres']);
+
+        DB::transaction(function () use ($validated, $genreIds, $book) {
+            $book->update($validated);
+            $book->genres()->sync($genreIds);
+        });
+
+        return redirect()->route('books.index')
+            ->with('success', '書籍を更新しました。');
     }
 }
