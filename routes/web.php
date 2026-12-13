@@ -5,6 +5,7 @@ use App\Http\Controllers\BookController;
 use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\RankingController;
+use App\Http\Controllers\GenreController;
 
 /*
 |--------------------------------------------------------------------------
@@ -27,7 +28,13 @@ Route::middleware('auth')->group(function () {
     Route::get('/books/create', fn () => abort(501))->name('books.create');
     Route::get('/favorites', [FavoriteController::class, 'index'])
     ->name('favorites.index');
-    Route::get('/genres', fn () => abort(501))->name('genres.index');
+    Route::get('/genres', [GenreController::class, 'index'])->name('genres.index');
+
+    Route::get('/genres/create', fn () => abort(501))->name('genres.create');
+    Route::get('/genres/{genre}/edit', fn () => abort(501))->name('genres.edit');
+    Route::get('/genres/{genre}', fn () => abort(501))->name('genres.show');
+    Route::delete('/genres/{genre}', fn () => abort(501))->name('genres.destroy');
+
     Route::post('/books/{book}/favorites', [FavoriteController::class, 'toggle'])
     ->name('favorites.toggle');
     Route::post('/books/{book}/reviews', [ReviewController::class, 'store'])
