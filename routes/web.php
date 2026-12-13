@@ -30,7 +30,13 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/books', [BookController::class, 'store'])
     ->name('books.store');
-    
+
+    Route::get('/books/{book}/edit', [BookController::class, 'edit'])
+    ->name('books.edit');
+
+    Route::put('/books/{book}', [BookController::class, 'update'])
+        ->name('books.update');
+
     Route::get('/favorites', [FavoriteController::class, 'index'])
     ->name('favorites.index');
 
@@ -61,6 +67,7 @@ Route::middleware('auth')->group(function () {
     ->name('reviews.store');
     Route::post('/reviews/{review}/like', [ReviewController::class, 'toggleLike'])
     ->name('reviews.like');
+    
 });
 
 Route::get('/books/{book}', [BookController::class, 'show'])->name('books.show');
