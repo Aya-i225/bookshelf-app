@@ -28,13 +28,21 @@ Route::middleware('auth')->group(function () {
     Route::get('/books/create', fn () => abort(501))->name('books.create');
     Route::get('/favorites', [FavoriteController::class, 'index'])
     ->name('favorites.index');
+
     Route::get('/genres', [GenreController::class, 'index'])->name('genres.index');
 
-    Route::get('/genres/create', fn () => abort(501))->name('genres.create');
+    Route::get('/genres/create', [GenreController::class, 'create'])
+    ->name('genres.create');
+
+    Route::post('/genres', [GenreController::class, 'store'])
+        ->name('genres.store');
+
     Route::get('/genres/{genre}/edit', fn () => abort(501))->name('genres.edit');
     Route::get('/genres/{genre}', [GenreController::class, 'show'])
     ->name('genres.show');
+
     Route::delete('/genres/{genre}', fn () => abort(501))->name('genres.destroy');
+
 
     Route::post('/books/{book}/favorites', [FavoriteController::class, 'toggle'])
     ->name('favorites.toggle');
