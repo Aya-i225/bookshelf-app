@@ -76,6 +76,10 @@ Route::middleware('auth')->group(function () {
     Route::put('/reviews/{review}', [ReviewController::class, 'update'])
     ->middleware('can:update,review')
     ->name('reviews.update');
+
+    Route::delete('/reviews/{review}', [ReviewController::class, 'destroy'])
+    ->name('reviews.destroy');
+
     Route::post('/reviews/{review}/like', [ReviewController::class, 'toggleLike'])
     ->name('reviews.like');
 
