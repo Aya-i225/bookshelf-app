@@ -66,11 +66,19 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/books/{book}/favorites', [FavoriteController::class, 'toggle'])
     ->name('favorites.toggle');
+
     Route::post('/books/{book}/reviews', [ReviewController::class, 'store'])
     ->name('reviews.store');
+
+    Route::get('/reviews/{review}/edit', [ReviewController::class, 'edit'])
+    ->name('reviews.edit');
+
+    Route::put('/reviews/{review}', [ReviewController::class, 'update'])
+    ->middleware('can:update,review')
+    ->name('reviews.update');
     Route::post('/reviews/{review}/like', [ReviewController::class, 'toggleLike'])
     ->name('reviews.like');
-    
+
 });
 
 Route::get('/books/{book}', [BookController::class, 'show'])->name('books.show');
