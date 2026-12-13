@@ -47,6 +47,19 @@ class ReviewController extends Controller
             ->with('success', 'レビューを更新しました。');
     }
 
+    public function destroy(Review $review)
+    {
+        $this->authorize('delete', $review);
+
+        $bookId = $review->book_id;
+
+        $review->delete();
+
+        return redirect()
+            ->route('books.show', $bookId)
+            ->with('success', 'レビューを削除しました。');
+    }
+
     public function toggleLike(Request $request, Review $review)
     {
         $review->likes()->toggle($request->user()->id);
