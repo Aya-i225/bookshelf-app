@@ -25,7 +25,12 @@ Route::get('/ranking', [RankingController::class, 'index'])
     ->name('ranking.index');
 
 Route::middleware('auth')->group(function () {
-    Route::get('/books/create', fn () => abort(501))->name('books.create');
+    Route::get('/books/create', [BookController::class, 'create'])
+    ->name('books.create');
+
+    Route::post('/books', [BookController::class, 'store'])
+    ->name('books.store');
+    
     Route::get('/favorites', [FavoriteController::class, 'index'])
     ->name('favorites.index');
 
