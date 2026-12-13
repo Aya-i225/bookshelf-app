@@ -79,4 +79,14 @@ class BookController extends Controller
         return redirect()->route('books.index')
             ->with('success', '書籍を更新しました。');
     }
+
+    public function destroy(Book $book)
+    {
+        $this->authorize('delete', $book);
+
+        $book->delete();
+
+        return redirect()->route('books.index')
+            ->with('success', '書籍を削除しました。');
+    }
 }
