@@ -5,15 +5,13 @@ namespace App\Http\Controllers;
 use App\Models\Book;
 use App\Models\Review;
 use Illuminate\Http\Request;
+use App\Http\Requests\StoreReviewRequest;
 
 class ReviewController extends Controller
 {
-    public function store(Request $request, Book $book)
+    public function store(StoreReviewRequest $request, Book $book)
     {
-        $validated = $request->validate([
-            'rating' => ['required', 'integer', 'between:1,5'],
-            'comment' => ['nullable', 'string'],
-        ]);
+        $validated = $request->validated();
 
         $book->reviews()->create([
             'user_id' => $request->user()->id,
