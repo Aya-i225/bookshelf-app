@@ -2,9 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\GenreRequest;
 use App\Models\Genre;
-use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 
 class GenreController extends Controller
 {
@@ -31,17 +30,9 @@ class GenreController extends Controller
         return view('genres.create');
     }
 
-    public function store(Request $request)
+    public function store(GenreRequest $request)
     {
-        $validated = $request->validate([
-            'name' => ['required', 'string', 'max:255', 'unique:genres,name'],
-        ], [
-            'name.required' => 'ジャンル名を入力してください。',
-            'name.max' => 'ジャンル名は255文字以内で入力してください。',
-            'name.unique' => 'そのジャンル名はすでに登録されています。',
-        ]);
-
-        Genre::create($validated);
+        Genre::create($request->validated());
 
         return redirect()
             ->route('genres.index')
@@ -53,22 +44,9 @@ class GenreController extends Controller
         return view('genres.edit', compact('genre'));
     }
 
-    public function update(Request $request, Genre $genre)
+    public function update(GenreRequest $request, Genre $genre)
     {
-        $validated = $request->validate([
-            'name' => [
-                'required',
-                'string',
-                'max:255',
-                Rule::unique('genres', 'name')->ignore($genre),
-            ],
-        ], [
-            'name.required' => 'ジャンル名を入力してください。',
-            'name.max' => 'ジャンル名は255文字以内で入力してください。',
-            'name.unique' => 'そのジャンル名はすでに登録されています。',
-        ]);
-
-        $genre->update($validated);
+        $genre->update($request->validated());
 
         return redirect()
             ->route('genres.index')
