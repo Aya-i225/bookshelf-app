@@ -46,7 +46,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/genres/{genre}', [GenreController::class, 'show'])
     ->name('genres.show');
 
-    Route::delete('/genres/{genre}', fn () => abort(501))->name('genres.destroy');
+    Route::delete('/genres/{genre}', [GenreController::class, 'destroy'])
+    ->name('genres.destroy');
 
 
     Route::post('/books/{book}/favorites', [FavoriteController::class, 'toggle'])
